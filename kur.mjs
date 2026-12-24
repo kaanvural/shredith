@@ -4,7 +4,7 @@ const A=JSON.parse(fs.readFileSync(new URL('./ayarlar.json',import.meta.url))),K
 for(const k of['yayinci','eposta'])if(!A[k])ek.push(k);
 const kac=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const dol=s=>s.replaceAll('{yayinci}',A.yayinci?kac(A.yayinci):'[YAYINCI]').replaceAll('{eposta}',A.eposta?`<a href="mailto:${A.eposta}">${A.eposta}</a>`:'[E-POSTA]');
-const T=['friedmara','guthravan','petrukhan','malmgrim','gilbrand'],TA=['Friedmara','Guthravan','Petrukhan','Yngvar Malmgrim','Gilbrand'],L=Object.keys(D);
+const L=Object.keys(D);
 const yer=d=>d==='en'?'':d+'/';
 function sayfa(d,alt,{baslik,aciklama,govde,sinif='',diller=L}){const m=D[d],kok='../'.repeat((yer(d)+alt).split('/').length-1)||'./',site=A.site.replace(/\/$/,''),u=(q,a=alt)=>kok+yer(q)+a||'./';
  const h=`<!doctype html>
@@ -30,7 +30,6 @@ for(const d of L){const m=D[d];
 <main>
 <section class="oyku"><h2>${m.oykuB}</h2><p>${m.oyku[0]}</p><p class="amfi">${m.oyku[1]}</p></section>
 <section class="film"><video controls playsinline preload="none" poster="${kok}img/kapak-${d}.png" width="1280" height="590" aria-label="${m.izle}"><source src="${kok}video/${d}.mp4" type="video/mp4"></video></section>
-<section class="tanrilar"><h2>${m.tanriB}</h2><ul>${T.map((t,i)=>`<li class="${t}"><img src="${kok}img/${t}.png" width="320" height="264" loading="lazy" alt=""><h3 lang="en">${TA[i]}</h3><p>${m.tanri[i]}</p></li>`).join('')}</ul></section>
 ${m.oz.map(([n,b,p])=>`<section class="oz"><img src="${kok}img/${d}-${n}.png" width="640" height="296" loading="lazy" alt=""><div><h2>${b}</h2><p>${p}</p></div></section>`).join('\n')}
 <section class="son"><p>${m.bilgi[0]}</p><p>${m.bilgi[1]}</p></section>
 </main>`});

@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0}
 html{background:var(--gece);color:var(--kemik);font:1.125rem/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-text-size-adjust:100%}
 img,video{display:block;max-width:100%;height:auto}
-.gece img,.tanrilar img,.oz img,video{image-rendering:pixelated}
+.gece img,.oz img,video{image-rendering:pixelated}
 h2,h3,.ad p,.yazi h1{font-family:Shredith,serif;font-weight:400;line-height:1.12;text-wrap:balance}
 h2{font-size:clamp(1.9rem,4.6vw,3.1rem);color:var(--kemik)}
 a{color:var(--lamba);text-underline-offset:.2em}
@@ -24,17 +24,9 @@ main>section{padding:clamp(3rem,8vw,6.5rem) 1.25rem}
 .oyku .amfi{color:var(--lamba)}
 .film{padding-top:0!important}
 .film video{width:min(80rem,100%);margin:auto;border:2px solid #302c46;background:#000}
-.tanrilar{background:var(--tas);padding-inline:0!important}
-.tanrilar h2{text-align:center;padding:0 1.25rem}
-.tanrilar ul{list-style:none;padding:1rem 1.25rem 0;display:grid;grid-template-columns:repeat(5,1fr);max-width:92rem;margin:auto}
-.tanrilar li{text-align:center;min-width:0}
-.tanrilar img{width:135%;max-width:none;margin-left:-17.5%}
-.tanrilar h3{font-size:clamp(1.25rem,2vw,1.8rem);margin-top:.8rem;color:var(--r)}
-.tanrilar p{font-size:1rem;color:var(--kul);padding:0 .5rem}
-.friedmara{--r:#9be3cb}.guthravan{--r:#c190f2}.petrukhan{--r:#8fc4c0}.malmgrim{--r:#f2776a}.gilbrand{--r:#f0a04a}
 .oz{display:grid;grid-template-columns:3fr 2fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:84rem;margin:auto;padding-block:clamp(2rem,5vw,4rem)!important}
-.oz:nth-of-type(odd) img{order:2}
-.oz:nth-of-type(odd){grid-template-columns:2fr 3fr}
+.oz:nth-of-type(even) img{order:2}
+.oz:nth-of-type(even){grid-template-columns:2fr 3fr}
 .oz img{width:100%;border:2px solid #302c46}
 .oz p{margin-top:1rem;max-width:34rem}
 .son{text-align:center;color:var(--ay)}
@@ -51,7 +43,6 @@ footer b{font-weight:400;color:var(--kul)}
 .yazi .tarih{color:var(--kul);margin-bottom:1rem}
 .yazi ul{margin-top:.8rem;padding-left:1.3rem}
 .yazi li{margin:.35rem 0}
-@media(max-width:760px){.oz,.oz:nth-of-type(odd){grid-template-columns:1fr}.oz:nth-of-type(odd) img{order:0}
- .tanrilar ul{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:0;padding-bottom:1rem}.tanrilar li{flex:0 0 72vw;scroll-snap-align:center}.tanrilar img{width:100%;margin:0}}
-/* yazı tipinin küçük i'si noktasız: Türkçede büyük harfe çevrilince İ olur. Tanrı adları lang="en" kalır */
+@media(max-width:760px){.oz,.oz:nth-of-type(even){grid-template-columns:1fr}.oz:nth-of-type(even) img{order:0}}
+/* yazı tipinin küçük i'si noktasız: Türkçede büyük harfe çevrilince İ olur. */
 :lang(tr)>body :is(h2,.ad p,.yazi h1){text-transform:uppercase}
