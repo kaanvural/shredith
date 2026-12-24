@@ -9,7 +9,7 @@ const yer=d=>d==='en'?'':d+'/';
 function sayfa(d,alt,{baslik,aciklama,govde,sinif='',diller=L}){const m=D[d],kok='../'.repeat((yer(d)+alt).split('/').length-1)||'./',site=A.site.replace(/\/$/,''),u=(q,a=alt)=>kok+yer(q)+a||'./';
  const h=`<!doctype html>
 <html lang="${d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${kac(baslik)}</title><meta name="description" content="${kac(aciklama)}"><meta name="theme-color" content="#0b0a12">
+<title>${kac(baslik)}</title><meta name="description" content="${kac(aciklama)}"><meta name="theme-color" content="#030306">
 <link rel="icon" href="${kok}img/simge.png"><link rel="apple-touch-icon" href="${kok}img/simge.png"><link rel="stylesheet" href="${kok}stil.css">
 ${site?`<link rel="canonical" href="${site}/${yer(d)}${alt}">\n`+diller.map(q=>`<link rel="alternate" hreflang="${q}" href="${site}/${yer(q)}${alt}">`).join('\n')+`\n<meta property="og:image" content="${site}/img/paylas.png">`:''}
 <meta property="og:title" content="${kac(baslik)}"><meta property="og:description" content="${kac(aciklama)}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
