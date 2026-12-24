@@ -24,15 +24,14 @@ const metinSayfa=(b,ust,ic)=>({kok,u})=>`<header class="ust"><a href="${ust(u)}"
 <main class="yazi"><h1>${b}</h1>
 ${ic}
 </main>`;
-// Ana sayfa: yazı değil, karanlığa dağılmış tanrılar. Yerleri docs/stil.css, ışık docs/isik.js
-const T=[['petrukhan','Petrukhan'],['gilbrand','Gilbrand'],['guthravan','Guthravan'],['friedmara','Friedmara'],['malmgrim','Yngvar Malmgrim']];
+// Ana sayfa: yazı değil, karanlığa dağılmış tanrılar. Yerleri docs/stil.css
+const T=['petrukhan','gilbrand','guthravan','friedmara','malmgrim'];
 for(const d of L){const m=D[d];
- sayfa(d,'',{baslik:'Shredith: '+m.slogan,aciklama:m.oyku,sinif:'ana',govde:({kok})=>`<header class="sahne"><div class="isik"></div>
-${T.map(([t,ad])=>`<div class="tanri ${t}"><div class="govde" style="background-image:url(${kok}img/${t}.png)"></div><i></i><button type="button" lang="en" aria-label="${ad}"></button></div>`).join('\n')}
+ sayfa(d,'',{baslik:'Shredith: '+m.slogan,aciklama:m.oyku,sinif:'ana',govde:({kok})=>`<header class="sahne">
+${T.map(t=>`<div class="tanri ${t}"><img src="${kok}img/${t}.png" width="320" height="264" alt=""><i></i></div>`).join('\n')}
 <div class="ad"><h1><img src="${kok}img/logo.png" width="540" height="200" alt="Shredith"></h1>${A.appstore?`<a class="al" href="${A.appstore}">${m.magaza}</a>`:`<p class="al">${m.yakin}</p>`}</div>
-<div class="yalniz"><div class="telsiz" style="background-image:url(${kok}img/telsiz.png)"></div><img src="${kok}img/amfi.png" width="48" height="56" alt=""></div></header>
-<main><video controls playsinline preload="none" poster="${kok}img/kapak-${d}.png" width="1280" height="590" aria-label="${m.izle}"><source src="${kok}video/${d}.mp4" type="video/mp4"></video></main>
-<script src="${kok}isik.js" defer></script>`});
+<div class="yalniz"><img class="telsiz" src="${kok}img/telsiz.png" width="96" height="96" alt=""><img class="amfi" src="${kok}img/amfi.png" width="48" height="56" alt=""></div></header>
+<main><video controls playsinline preload="none" poster="${kok}img/kapak-${d}.png" width="1280" height="590" aria-label="${m.izle}"><source src="${kok}video/${d}.mp4" type="video/mp4"></video></main>`});
  const ana=u=>u(d,''),tar=new Date(A.tarih+'T12:00:00').toLocaleDateString(d==='en'?'en-GB':d,{day:'numeric',month:'long',year:'numeric'});
  sayfa(d,'support/',{baslik:m.destek+' · Shredith',aciklama:'Shredith '+m.destek,govde:metinSayfa(m.destek,ana,`<p>${dol(m.destekM[0])}</p>`+m.destekM.slice(1).map(([b,p])=>`<h2>${b}</h2><p>${dol(p)}</p>`).join('\n'))});
  sayfa(d,'privacy/',{baslik:m.giz.b+' · Shredith',aciklama:'Shredith '+m.giz.b,govde:metinSayfa(m.giz.b,ana,`<p class="tarih">${m.giz.yur}: ${tar}</p><p>${dol(m.giz.g)}</p>`+m.giz.L.map(([b,p])=>`<h2>${b}</h2><p>${dol(p)}</p>`).join('\n'))});

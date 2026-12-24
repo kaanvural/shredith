@@ -8,4 +8,4 @@ Oyunun tanıtım, destek, gizlilik, kullanım şartları ve KVKK sayfaları. Dö
 
 Yayımlamak: GitHub'da Settings > Pages > Deploy from a branch, `main` ve `/docs`.
 
-Başlık yazı tipi Metal Mania'dan türetildi, SIL Open Font License (`docs/font/OFL.txt`).
+Logodaki yazı Metal Mania'dan türetildi, SIL Open Font License (`docs/font/OFL.txt`).
